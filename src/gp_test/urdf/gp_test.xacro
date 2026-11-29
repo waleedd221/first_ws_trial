@@ -638,8 +638,8 @@
       <camera>
         <horizontal_fov>1.57079632679</horizontal_fov>
         <image>
-          <width>320</width>
-          <height>240</height>
+          <width>80</width>
+          <height>62</height>
           <format>L16</format>
         </image>
         <clip>

@@ -34,6 +34,7 @@ class Viewer(Node):
         if len(data) < (m.step//2)*m.height:return
         self.frame=data[:(m.step//2)*m.height].reshape(m.height,m.step//2)[:,:m.width].copy()
     def click(self,event,x,y,flags,userdata):
+        x//=8; y//=8
         if event==cv2.EVENT_LBUTTONDOWN and self.frame is not None:
             if 0<=y<self.frame.shape[0] and 0<=x<self.frame.shape[1]:
                 # Gazebo thermal L16 uses resolution=0.01 Kelvin per raw unit.
@@ -45,6 +46,7 @@ class Viewer(Node):
         tc=self.frame.astype(np.float32)*0.01 - 273.15
         scale=np.clip((tc-args.min_c)/(args.max_c-args.min_c)*255,0,255).astype(np.uint8)
         colored=cv2.applyColorMap(scale,cv2.COLORMAP_INFERNO)
+        colored=cv2.resize(colored,None,fx=8,fy=8,interpolation=cv2.INTER_NEAREST)
         cv2.putText(colored,f'Range {args.min_c:.0f}..{args.max_c:.0f} C', (5,20),cv2.FONT_HERSHEY_SIMPLEX,.5,(255,255,255),1)
         cv2.imshow(self.name,colored)
 

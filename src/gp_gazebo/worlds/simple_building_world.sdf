@@ -133,6 +133,9 @@
             <ambient>.13 .36 .52 1</ambient>
             <diffuse>.13 .36 .52 1</diffuse>
           </material>
+          <plugin name="gz::sim::systems::Thermal" filename="gz-sim-thermal-system">
+            <temperature>328.15</temperature>
+          </plugin>
         </visual>
         <collision name="motor_collision">
           <pose>-0.22 0 0.52 0 1.5707963267948966 0</pose>
@@ -203,6 +206,9 @@
             <ambient>.52 .56 .59 1</ambient>
             <diffuse>.52 .56 .59 1</diffuse>
           </material>
+          <plugin name="gz::sim::systems::Thermal" filename="gz-sim-thermal-system">
+            <temperature>318.15</temperature>
+          </plugin>
         </visual>
         <collision name="pump_housing_collision">
           <pose>0.35 0 0.47 0 1.5707963267948966 0</pose>
@@ -250,6 +256,9 @@
             <ambient>.63 .66 .69 1</ambient>
             <diffuse>.63 .66 .69 1</diffuse>
           </material>
+          <plugin name="gz::sim::systems::Thermal" filename="gz-sim-thermal-system">
+            <temperature>313.15</temperature>
+          </plugin>
         </visual>
         <collision name="pipe_collision">
           <pose>0.35 0 0.87 0 0 0</pose>
@@ -297,6 +306,9 @@
             <ambient>.18 .4 .43 1</ambient>
             <diffuse>.18 .4 .43 1</diffuse>
           </material>
+          <plugin name="gz::sim::systems::Thermal" filename="gz-sim-thermal-system">
+            <temperature>313.15</temperature>
+          </plugin>
         </visual>
         <collision name="body_collision">
           <pose>-0.08 0 0.67 0 0 0</pose>
@@ -435,6 +447,9 @@
             <ambient>.6 .61 .64 1</ambient>
             <diffuse>.6 .61 .64 1</diffuse>
           </material>
+          <plugin name="gz::sim::systems::Thermal" filename="gz-sim-thermal-system">
+            <temperature>333.15</temperature>
+          </plugin>
         </visual>
         <collision name="exhaust_collision">
           <pose>-0.4 0.22 1.32 0 0 0</pose>
@@ -482,6 +497,9 @@
             <ambient>.67 .72 .74 1</ambient>
             <diffuse>.67 .72 .74 1</diffuse>
           </material>
+          <plugin name="gz::sim::systems::Thermal" filename="gz-sim-thermal-system">
+            <temperature>305.15</temperature>
+          </plugin>
         </visual>
         <collision name="cabinet_body_collision">
           <pose>0 0 0.91 0 0 0</pose>
