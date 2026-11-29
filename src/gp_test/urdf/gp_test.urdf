@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<robot name="Car.SLDASM">
+<robot name="gp_test">
   <link name="base_link" />
   <joint name="base_link_to_Car_Center" type="fixed">
     <parent link="base_link" />
@@ -22,9 +22,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 -0.085 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://gp_test/meshes/Car_Center.STL" />
+        <box size="0.39 0.20 0.60" />
       </geometry>
     </collision>
   </link>
@@ -44,9 +44,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
       <geometry>
-        <mesh filename="package://gp_test/meshes/FR_Wheel.STL" />
+        <cylinder radius="0.1275" length="0.075" />
       </geometry>
     </collision>
   </link>
@@ -72,9 +72,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
       <geometry>
-        <mesh filename="package://gp_test/meshes/FL_Wheel.STL" />
+        <cylinder radius="0.1275" length="0.075" />
       </geometry>
     </collision>
   </link>
@@ -100,9 +100,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
       <geometry>
-        <mesh filename="package://gp_test/meshes/RR_Wheel.STL" />
+        <cylinder radius="0.1275" length="0.075" />
       </geometry>
     </collision>
   </link>
@@ -128,9 +128,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
       <geometry>
-        <mesh filename="package://gp_test/meshes/RL_Wheel.STL" />
+        <cylinder radius="0.1275" length="0.075" />
       </geometry>
     </collision>
   </link>
@@ -340,6 +340,177 @@
     <child link="thermal_camera_optical_frame" />
     <origin xyz="0.028 0 0" rpy="-1.57079632679 0 -1.57079632679" />
   </joint>
+  <joint name="tof_left_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="tof_left_link" />
+    <origin xyz="0.325 0.130 0.205" rpy="0 0 0" />
+  </joint>
+  <link name="tof_left_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.026 0.018" />
+      </geometry>
+      <material name="tof_case_left">
+        <color rgba="0.09 0.12 0.18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.002" />
+      </geometry>
+      <material name="tof_lens_left">
+        <color rgba="0.02 0.05 0.10 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="tof_center_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="tof_center_link" />
+    <origin xyz="0.325 0.000 0.205" rpy="0 0 0" />
+  </joint>
+  <link name="tof_center_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.026 0.018" />
+      </geometry>
+      <material name="tof_case_center">
+        <color rgba="0.09 0.12 0.18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.002" />
+      </geometry>
+      <material name="tof_lens_center">
+        <color rgba="0.02 0.05 0.10 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="tof_right_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="tof_right_link" />
+    <origin xyz="0.325 -0.130 0.205" rpy="0 0 0" />
+  </joint>
+  <link name="tof_right_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.026 0.018" />
+      </geometry>
+      <material name="tof_case_right">
+        <color rgba="0.09 0.12 0.18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.002" />
+      </geometry>
+      <material name="tof_lens_right">
+        <color rgba="0.02 0.05 0.10 1" />
+      </material>
+    </visual>
+  </link>
+  <gazebo reference="tof_left_mount_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <gazebo reference="tof_left_link">
+    <sensor name="tof_left_range" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <topic>tof/left/scan</topic>
+      <gz_frame_id>tof_left_link</gz_frame_id>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.034906585</min_angle>
+            <max_angle>0.034906585</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.04</min>
+          <max>2.0</max>
+          <resolution>0.005</resolution>
+        </range>
+      </ray>
+    </sensor>
+  </gazebo>
+  <gazebo reference="tof_center_mount_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <gazebo reference="tof_center_link">
+    <sensor name="tof_center_range" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <topic>tof/center/scan</topic>
+      <gz_frame_id>tof_center_link</gz_frame_id>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.034906585</min_angle>
+            <max_angle>0.034906585</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.04</min>
+          <max>2.0</max>
+          <resolution>0.005</resolution>
+        </range>
+      </ray>
+    </sensor>
+  </gazebo>
+  <gazebo reference="tof_right_mount_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <gazebo reference="tof_right_link">
+    <sensor name="tof_right_range" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <topic>tof/right/scan</topic>
+      <gz_frame_id>tof_right_link</gz_frame_id>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.034906585</min_angle>
+            <max_angle>0.034906585</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.04</min>
+          <max>2.0</max>
+          <resolution>0.005</resolution>
+        </range>
+      </ray>
+    </sensor>
+  </gazebo>
   <gazebo reference="lidar_bracket_mount_joint">
     <preserveFixedJoint>true</preserveFixedJoint>
   </gazebo>
@@ -458,7 +629,7 @@
     </sensor>
   </gazebo>
   <gazebo reference="thermal_camera_tilt_link">
-    <sensor name="thermal_camera_visual" type="camera">
+    <sensor name="thermal_camera" type="thermal">
       <pose>0.028 0 0 0 0 0</pose>
       <always_on>true</always_on>
       <update_rate>10</update_rate>
@@ -469,13 +640,18 @@
         <image>
           <width>320</width>
           <height>240</height>
-          <format>R8G8B8</format>
+          <format>L16</format>
         </image>
         <clip>
           <near>0.05</near>
           <far>20.0</far>
         </clip>
       </camera>
+      <plugin name="gz::sim::systems::ThermalSensor" filename="gz-sim-thermal-sensor-system">
+        <min_temp>280.0</min_temp>
+        <max_temp>450.0</max_temp>
+        <resolution>0.01</resolution>
+      </plugin>
     </sensor>
   </gazebo>
 </robot>

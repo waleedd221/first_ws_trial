@@ -22,7 +22,7 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
-install(DIRECTORY launch models  worlds config
+install(DIRECTORY launch models worlds config scripts
   DESTINATION share/${PROJECT_NAME}/
 )
 
