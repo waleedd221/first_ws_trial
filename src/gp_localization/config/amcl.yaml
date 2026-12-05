@@ -5,9 +5,9 @@ amcl:
     # --- MOTION MODEL (Prediction Step) ---
     # These "alphas" define how much noise (uncertainty) is added during movement.
     # Higher values = particles spread out faster.
-    alpha1: 0.3             # Noise in rotation from rotational component of motion
-    alpha2: 0.3             # Noise in rotation from translational component
-    alpha3: 0.2             # Noise in translation from translational component
+    alpha1: 0.2             # Noise in rotation from rotational component of motion
+    alpha2: 0.1             # Noise in rotation from translational component
+    alpha3: 0.3            # Noise in translation from translational component
     alpha4: 0.3             # Noise in translation from rotational component
     alpha5: 0.2             # Only for omnidirectional robots (not used in Differential)
 
@@ -36,7 +36,7 @@ amcl:
     z_rand: 0.5             # This represents "Phantom" readings—random noise that has no physical explanation.
     z_max: 0.05             # This represents the probability that the sensor failed and returned a "Max Range" reading (e.g., the beam hit a mirror)
     z_short: 0.05           # This accounts for things that are in the real world but not in your map
-    sigma_hit: 0.2         # Standard deviation (spread) of the Gaussian for z_hit
+    sigma_hit: 0.1        # Standard deviation (spread) of the Gaussian for z_hit
     lambda_short: 0.1       # Exponential decay parameter for z_short
 
     # --- PARTICLE FILTER CONFIGURATION ---
@@ -54,7 +54,7 @@ amcl:
     # How often to run the "Correction" step
     resample_interval: 1    # Number of filter updates before resampling particles
     update_min_a: 0.05      # Robot must rotate this many radians before updating
-    update_min_d: 0.05      # Robot must move this many meters before updating
+    update_min_d: 0.01      # Robot must move this many meters before updating
     
     # --- GENERAL ---
     robot_model_type: "nav2_amcl::DifferentialMotionModel"

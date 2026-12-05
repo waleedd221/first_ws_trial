@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import os
+from launch.actions import ExecuteProcess
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable
@@ -52,6 +53,11 @@ def generate_launch_description():
         parameters=[os.path.join(gp_gazebo_pkg, 'config', 'ekf.yaml'),
                  {'use_sim_time': True}])
 
+    sensor_noise = ExecuteProcess(
+        cmd=['python3', os.path.join(gp_gazebo_pkg, 'scripts', 'sensor_noise.py'),
+             '--ros-args', '-p', 'use_sim_time:=true'],
+        output='screen')
+
 
     ld = LaunchDescription()
 
@@ -60,6 +66,7 @@ def generate_launch_description():
     ld.add_action(robot_world)
     ld.add_action(robot_spawner)
     ld.add_action(scan_filter)
+    ld.add_action(sensor_noise)
     ld.add_action(ekf)
 
     return ld
